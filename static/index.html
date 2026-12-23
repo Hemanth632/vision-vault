@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142326">
+  <title>Vision Vault — Visual workspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Vision Vault overview">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" stroke="currentColor" stroke-width="2.2"/><path d="m5 11.5 15 9 15-9M20 20.5V37M12.5 7.3l15 9v8.5l-7.5 4.4-7.5-4.4v-8.5l15-9" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <span>Vision Vault<small>VISUAL WORKSPACE</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="nav-links">
+        <a href="#overview" data-view="overview"><span data-icon="grid"></span>Overview</a>
+        <a href="#library" data-view="library"><span data-icon="layers"></span>Image library</a>
+        <a href="#analyze" data-view="analyze"><span data-icon="scan"></span>Analyze image</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="model-card">
+          <div class="model-icon" data-icon="cpu"></div>
+          <div class="model-title">Vision Transformer</div>
+          <div class="model-sub">ViT Small · 16 px patches</div>
+          <div class="model-indicator"><i></i><span id="side-status">Loads on first use</span></div>
+        </div>
+        <div class="side-footer"><span data-icon="box"></span> Local workspace</div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span data-icon="chevron"></span><strong id="crumb">Overview</strong></div>
+        <div class="top-meta"><span class="local-pill"><i></i> Local workspace</span><span class="avatar" aria-label="Vision Vault">VV</span></div>
+      </header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+  <dialog id="upload-dialog" class="dialog">
+    <div class="dialog-heading"><div><span class="eyebrow dark">IMAGE INTAKE</span><h2>Add images</h2></div><button class="icon-button" data-close="upload-dialog" aria-label="Close" data-icon="x"></button></div>
+    <p class="muted">Choose images to classify and add to your local vault.</p>
+    <label class="dropzone" id="upload-drop"><span class="drop-icon" data-icon="upload"></span><strong>Drop images here</strong><span>or <b>browse files</b></span><small>JPEG, PNG or WebP · up to 10 MB each</small><input id="upload-files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+    <div id="upload-queue" class="queue" aria-live="polite"></div>
+    <div class="dialog-actions"><button class="button secondary" data-close="upload-dialog">Cancel</button><button class="button primary" id="upload-submit" disabled><span data-icon="spark"></span>Analyze &amp; add</button></div>
+  </dialog>
+  <dialog id="detail-dialog" class="dialog detail-dialog"></dialog>
+  <dialog id="edit-dialog" class="dialog">
+    <div class="dialog-heading"><h2>Edit image details</h2><button class="icon-button" data-close="edit-dialog" aria-label="Close" data-icon="x"></button></div>
+    <form id="edit-form">
+      <label class="field-label">Image name<input id="edit-name" maxlength="120" required></label>
+      <label class="field-label">Tags<input id="edit-tags" maxlength="400" placeholder="Separate tags with commas"></label>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-close="edit-dialog">Cancel</button><button class="button primary" type="submit">Save details</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" class="dialog confirm-dialog">
+    <div class="dialog-heading"><h2>Remove image?</h2><button class="icon-button" data-close="confirm-dialog" aria-label="Close" data-icon="x"></button></div>
+    <p class="muted">This removes the image from your local vault.</p>
+    <div class="dialog-actions"><button class="button secondary" data-close="confirm-dialog">Cancel</button><button class="button danger" id="confirm-remove">Remove image</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

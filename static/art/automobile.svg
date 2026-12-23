@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 285">
+<defs>
+ <linearGradient id="sky" x2="0.12" y2="1"><stop stop-color="#4e8f9b"/><stop offset="1" stop-color="#f0ca94"/></linearGradient>
+ <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#ffffff" stop-opacity=".13"/><stop offset="1" stop-color="#614537" stop-opacity=".22"/></linearGradient>
+ <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".55" fill="#fff" opacity=".22"/><circle cx="5" cy="5" r=".45" fill="#614537" opacity=".22"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h480v285H0z"/>
+
+<circle cx="375" cy="59" r="31" fill="#ffe2a5"/>
+<path d="M0 138 52 112 98 125 151 88 198 117 247 104 306 130 367 103 421 124 480 100v185H0Z" fill="#b88463"/>
+<path d="M0 164 77 139 131 154 200 130 262 149 328 133 403 145 480 126v159H0Z" fill="#d4a375"/>
+<path d="M0 188q105-27 211-13t269-13v123H0Z" fill="#b6845b"/>
+<path d="m0 227 480-41v69L0 285Z" fill="#655b51"/>
+<path d="m0 249 480-42" stroke="#e4c28d" stroke-width="3" stroke-dasharray="29 18"/>
+<g transform="translate(58 94)">
+ <ellipse cx="179" cy="120" rx="160" ry="12" fill="#423c37" opacity=".4"/>
+ <path d="M24 79 55 61l51-9 34-32q11-10 30-10h55q17 1 33 17l32 31 36 11q15 7 16 22l-8 17H19L8 98Z" fill="#c95436" stroke="#683e34" stroke-width="3"/>
+ <path d="m110 53 35-33q6-5 24-5h52q11 0 21 12l25 29Z" fill="#284b58" stroke="#633c34" stroke-width="3"/>
+ <path d="m166 18-9 36m66-36 18 37" stroke="#e6a075" stroke-width="4"/>
+ <path d="m12 82 311-8 13 12-323 12Z" fill="#e27c4b"/>
+ <path d="M110 64h144m-132 4-6 31h132l-4-33" fill="none" stroke="#9b4430" stroke-width="2"/>
+ <path d="M18 78h22l-5 10H12m299-14 22 4 6 10-24-3Z" fill="#f8dca0"/>
+ <g fill="#323c3c" stroke="#4c3831" stroke-width="3"><circle cx="75" cy="103" r="23"/><circle cx="274" cy="100" r="23"/></g>
+ <g fill="#b3b5a2" stroke="#727e75" stroke-width="3"><circle cx="75" cy="103" r="12"/><circle cx="274" cy="100" r="12"/></g>
+</g>
+<path fill="url(#grain)" opacity=".5" d="M0 0h480v285H0z" pointer-events="none"/>
+</svg>
