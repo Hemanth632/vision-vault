@@ -54,11 +54,13 @@ On macOS or Linux, use `./.venv/bin/python` in place of the Windows executable. 
 
 ## Tests
 
-The standard-library tests exercise the local API, sample assets, metadata, similarity and image lifecycle using a model stub. They do not download or benchmark the real model.
+The standard-library tests exercise the local API, sample assets, metadata, similarity and image lifecycle using a model stub. An optional smoke test runs the real model and checks its outputs.
 
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+To include the real-model test on Windows PowerShell, set `$env:VISION_VAULT_MODEL_TEST="1"` before running the tests in your virtual environment. The first run downloads the pinned model revision.
 
 To regenerate the original SVG illustrations, run `python scripts/generate_art.py`.
 

@@ -23,6 +23,7 @@ DATA = ROOT / "data"
 DB = DATA / "vault.sqlite3"
 MAX_BODY = 15 * 1024 * 1024
 MODEL_ID = "MF21377197/vit-small-patch16-224-finetuned-Cifar10"
+MODEL_REVISION = "ff3c9332ba8094d9ed467a959eb683647f87127d"
 LABELS = ("airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck")
 SAMPLES = (
     ("Coastal flight", "airplane", "airplane", ["sky", "travel", "aviation"]),
@@ -109,8 +110,8 @@ class VisionModel:
                 import torch
                 from transformers import AutoImageProcessor, ViTForImageClassification
                 if self.model is None:
-                    processor = AutoImageProcessor.from_pretrained(MODEL_ID, use_fast=False)
-                    model = ViTForImageClassification.from_pretrained(MODEL_ID, use_safetensors=True)
+                    processor = AutoImageProcessor.from_pretrained(MODEL_ID, revision=MODEL_REVISION, use_fast=False)
+                    model = ViTForImageClassification.from_pretrained(MODEL_ID, revision=MODEL_REVISION, use_safetensors=True)
                     model.eval()
                     labels = tuple(str(model.config.id2label[i]).lower() for i in range(model.config.num_labels))
                     if set(labels) != set(LABELS):
